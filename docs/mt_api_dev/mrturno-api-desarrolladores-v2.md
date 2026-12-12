@@ -337,4 +337,9 @@ Con el servicio de notificaciones (`MRTURNO_<SERVICIO>_NOTIFICATIONS`), igual qu
   cada uno trae además `turn_id` y `patient_id` (null si el turno no se reservó por MrTurno), y
   `institution_subsidiary_id` acepta el id de MrTurno de la sede. La lectura marca los recordatorios como enviados:
   llamalo una vez por día y por clínica.
+  Si RAS habilitó los **campos extra** para tu servicio, cada recordatorio suma `patient_email`,
+  `patient_document_number`, `social_security_name`, `social_security_plan_name`, `practice_name`,
+  `turn_create_datetime`, `turn_created_by_name`, `turn_status`, `turn_status_name` y `turn_end_hour` (`null` si el
+  centro no tiene el dato). Sin habilitar, no aparecen. El detalle de cada uno está en
+  [API Notificaciones Múltiples](documentacion.html?doc=mrturno-notificaciones-multiples).
 - `POST /notifications/respond-notification` con `notification_id` y `method` (`confirm`, `cancel` o `spam`).

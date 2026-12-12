@@ -146,6 +146,60 @@ Authorization: Bearer <YOUR_API_TOKEN>
 }
 ```
 
+#### Campos extra del recordatorio
+
+Son opcionales y los habilita RAS para cada servicio: si tu integración los necesita, pedilos a soporte. Sin habilitar, la respuesta trae sólo los campos de siempre. Habilitados, cada recordatorio suma estas claves, en `/dev` y en `/dev/v2`. Las claves llegan siempre, con `null` cuando el centro no tiene el dato cargado:
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `patient_email` | string o null | Correo del paciente. |
+| `patient_document_number` | string o null | Número de documento del paciente. |
+| `social_security_name` | string o null | Obra social o prepaga del turno. |
+| `social_security_plan_name` | string o null | Plan de la obra social o prepaga. |
+| `practice_name` | string o null | Práctica del turno. Si el turno tiene varias, llega una sola. |
+| `turn_create_datetime` | string o null | Fecha y hora en que se cargó el turno, `YYYY-MM-DD HH:MM:SS`. |
+| `turn_created_by_name` | string o null | Usuario que cargó el turno. Si se reservó en línea, es el nombre de la cuenta del sistema que lo cargó. |
+| `turn_status` | int o null | Código del estado del turno (ver abajo). |
+| `turn_status_name` | string o null | Nombre del estado en español, por ejemplo `Pendiente`. |
+| `turn_end_hour` | string o null | Hora de fin, `HH:MM:SS`. Hoy llega sólo en las sesiones de terapia. |
+
+Valores de `turn_status`: `10` pendiente, `15` confirmado, `20` presente, `40` atendiendo, `50` atendido, `110` cancelado, `120` ausente, `130` conflicto, `150` borrado.
+
+Incluyen datos personales y de cobertura del paciente: guardalos cifrados y sólo el tiempo necesario.
+
+Ejemplo de un recordatorio con los campos extra habilitados:
+
+```json
+{
+  "id": "notification-uuid-123",
+  "patient_first_name": "Juan",
+  "patient_last_name": "Pérez",
+  "patient_phone_number": "+5491123456789",
+  "professional_first_name": "María",
+  "professional_last_name": "García",
+  "professional_specialty_name": "Cardiología",
+  "turn_date": "2026-12-15",
+  "turn_hour": "10:30",
+  "turn_comment_to_patient": "Traer estudios previos",
+  "subsidiary_name": "Sede Centro",
+  "subsidiary_address": "Av. Principal 123",
+  "confirm_url": "https://mrturno5.com/notification/turn-confirm-or-cancel?token=xyz&option=confirm&source=whatsapp",
+  "cancel_url": "https://mrturno5.com/notification/turn-confirm-or-cancel?token=xyz&option=cancel&source=whatsapp",
+  "institution_url": "https://mrturno5.com/clinica-ejemplo",
+  "footer": "Mensaje personalizado de la institución",
+  "patient_email": "juan.perez@example.com",
+  "patient_document_number": "12345678",
+  "social_security_name": "Obra Social Ejemplo",
+  "social_security_plan_name": "Plan 100",
+  "practice_name": "Electrocardiograma",
+  "turn_create_datetime": "2026-12-01 09:15:00",
+  "turn_created_by_name": "Laura Gómez",
+  "turn_status": 10,
+  "turn_status_name": "Pendiente",
+  "turn_end_hour": null
+}
+```
+
 **Errores**
 
 Los errores de negocio vuelven con **HTTP 200** y `success: false`, con el motivo en `message`. Revisá siempre `success`, no sólo el código HTTP. Los más frecuentes:

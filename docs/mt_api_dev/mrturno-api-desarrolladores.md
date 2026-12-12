@@ -685,6 +685,38 @@ curl -sS -X GET "${API_URL}/dev/institution/professionals/subsidiary/{subsidiary
 **Respuesta:** `message: "true" | "false"` según resultado.
 
 
+### Módulo Notificaciones
+
+Recordatorios de turnos para enviar por tu canal (por ejemplo, Whatsapp) y registro de la respuesta del paciente. Se usa con un servicio de notificaciones (`MRTURNO_<SERVICIO>_NOTIFICATIONS`) y no requiere que el paciente inicie sesión.
+
+- `POST /notifications/get-turn-notifications-by-institution`: recordatorios para enviar en una fecha.
+- `POST /notifications/respond-notification`: registra si el paciente confirma, cancela o pide no recibir más avisos.
+
+Los pedidos, respuestas, errores y ejemplos completos están en [API Notificaciones Múltiples](documentacion.html?doc=mrturno-notificaciones-multiples).
+
+#### Campos extra del recordatorio
+
+Son opcionales y los habilita RAS para cada servicio: si tu integración los necesita, pedilos a soporte. Sin habilitar, la respuesta trae sólo los campos de siempre. Habilitados, cada recordatorio suma estas claves, en `/dev` y en `/dev/v2`. Las claves llegan siempre, con `null` cuando el centro no tiene el dato cargado:
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `patient_email` | string o null | Correo del paciente. |
+| `patient_document_number` | string o null | Número de documento del paciente. |
+| `social_security_name` | string o null | Obra social o prepaga del turno. |
+| `social_security_plan_name` | string o null | Plan de la obra social o prepaga. |
+| `practice_name` | string o null | Práctica del turno. Si el turno tiene varias, llega una sola. |
+| `turn_create_datetime` | string o null | Fecha y hora en que se cargó el turno, `YYYY-MM-DD HH:MM:SS`. |
+| `turn_created_by_name` | string o null | Usuario que cargó el turno. Si se reservó en línea, es el nombre de la cuenta del sistema que lo cargó. |
+| `turn_status` | int o null | Código del estado del turno (ver abajo). |
+| `turn_status_name` | string o null | Nombre del estado en español, por ejemplo `Pendiente`. |
+| `turn_end_hour` | string o null | Hora de fin, `HH:MM:SS`. Hoy llega sólo en las sesiones de terapia. |
+
+Valores de `turn_status`: `10` pendiente, `15` confirmado, `20` presente, `40` atendiendo, `50` atendido, `110` cancelado, `120` ausente, `130` conflicto, `150` borrado.
+
+Incluyen datos personales y de cobertura del paciente: guardalos cifrados y sólo el tiempo necesario.
+
+---
+
 ## Glosario
 
 - **Canal**: Origen de la sesión (ej.: `whatsapp`, `web`). Se representa en `developer_channel_name`.

@@ -426,6 +426,8 @@ paths:
       description: |
         Marca como enviadas las notificaciones en borrador que devuelve: llamar una vez por día e institución.
         `institution_subsidiary_id` acepta el id de MrTurno o el id externo de la sede.
+        Los campos marcados «Campo extra» en TurnNotification son opcionales: sólo aparecen si RAS los habilitó para el
+        servicio.
       requestBody:
         content:
           application/json:
@@ -790,3 +792,13 @@ components:
         cancel_url: {type: string}
         institution_url: {type: string}
         footer: {type: string}
+        patient_email: {type: string, nullable: true, description: 'Campo extra. Correo del paciente.'}
+        patient_document_number: {type: string, nullable: true, description: 'Campo extra. Número de documento del paciente.'}
+        social_security_name: {type: string, nullable: true, description: 'Campo extra. Obra social o prepaga del turno.'}
+        social_security_plan_name: {type: string, nullable: true, description: 'Campo extra. Plan de la obra social o prepaga.'}
+        practice_name: {type: string, nullable: true, description: 'Campo extra. Práctica del turno; si tiene varias, llega una sola.'}
+        turn_create_datetime: {type: string, nullable: true, description: 'Campo extra. Fecha y hora en que se cargó el turno (YYYY-MM-DD HH:MM:SS).'}
+        turn_created_by_name: {type: string, nullable: true, description: 'Campo extra. Usuario que cargó el turno.'}
+        turn_status: {type: integer, nullable: true, description: 'Campo extra. Estado del turno (10 pendiente, 15 confirmado, 20 presente, 40 atendiendo, 50 atendido, 110 cancelado, 120 ausente, 130 conflicto, 150 borrado).'}
+        turn_status_name: {type: string, nullable: true, description: 'Campo extra. Nombre del estado en español.'}
+        turn_end_hour: {type: string, nullable: true, description: 'Campo extra. Hora de fin (HH:MM:SS); hoy sólo en las sesiones de terapia.'}
