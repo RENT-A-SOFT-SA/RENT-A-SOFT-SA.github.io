@@ -34,6 +34,10 @@ Este manual explica los flujos.
 En alpha hay teléfonos ficticios con un código de validación fijo, para automatizar las pruebas del login y del alta
 sin un celular real. Pedíselos a RAS. En producción no existen: todo teléfono recibe un código aleatorio.
 
+Con una cuenta de teléfono de prueba sólo podés reservar en los centros de prueba (`master`, `beta`, `hotfixes` y
+`demo4`). En cualquier otro centro la reserva responde «Con un teléfono de prueba sólo se puede reservar en los
+centros de prueba (master, beta, hotfixes y demo4).».
+
 ## Autenticación
 
 JWT RS256 firmado con tu clave privada, en `Authorization: Bearer <token>`, con vigencia de 5 minutos:
