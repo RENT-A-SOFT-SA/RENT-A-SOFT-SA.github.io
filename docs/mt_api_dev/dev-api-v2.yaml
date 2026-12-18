@@ -127,7 +127,7 @@ paths:
       parameters:
         - {name: subsidiary_id, in: path, required: true, schema: {type: string, format: uuid}}
         - {name: specialty_id, in: query, schema: {type: string, format: uuid}}
-        - {name: include_without_online, in: query, schema: {type: integer, enum: [0, 1]}}
+        - {name: include_without_online, in: query, schema: {type: integer, enum: [0, 1]}, description: '1 suma los profesionales sin turno online (agenda «Solo información»), con has_turn_online_enabled false: el turno se pide por teléfono (phone_number de la sede). No usarlos en free-turn-slots ni en la reserva. true/false responden error de validación.'}
       responses:
         '200':
           description: OK

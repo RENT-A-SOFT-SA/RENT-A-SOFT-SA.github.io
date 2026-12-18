@@ -436,7 +436,7 @@ curl -sS -X POST "${API_URL}/dev/security/ping" \
 
 | Parámetro | Tipo | Default | Descripción |
 |---|---|---|---|
-| `include_without_online` | boolean (0/1) | `0` | Si se envía `1`, incluye también los profesionales sin turno online |
+| `include_without_online` | entero (`0` o `1`) | `0` | Si se envía `1`, incluye también los profesionales sin turno online (agenda publicada como «Solo información sin turnos online»). Sólo acepta `1` o `0`: con `true` o `false` la API responde un error de validación. |
 
 **cURL (sin el parámetro — comportamiento por defecto):**
 ```bash
@@ -450,7 +450,7 @@ curl -sS -X GET "${API_URL}/dev/institution/professionals/subsidiary/{subsidiary
   -H "Authorization: Bearer ${JWT}"
 ```
 
-**Respuesta (`results`):**
+**Respuesta (`results`)** con `include_without_online=1`: el primero tiene turno online y el segundo no.
 ```json
 [{
   "professional_id": "bc7ad116-a53a-11ea-a720-de31932e4d21",
@@ -462,10 +462,23 @@ curl -sS -X GET "${API_URL}/dev/institution/professionals/subsidiary/{subsidiary
   "calendar_description": "lunes a domingo 08:00–12:00",
   "professional_patient_comment": "comentario del profesional",
   "has_turn_online_enabled": true
+},
+{
+  "professional_id": "5c2d8e10-a53a-11ea-a720-de31932e4d21",
+  "salutation": null,
+  "first_name": "NO TOCAR",
+  "last_name": "MRTURNO SIN TURNO ONLINE",
+  "enrolment_number": "2",
+  "specialty_name": "nutrición",
+  "calendar_description": "martes de 09:00 a 13:30",
+  "professional_patient_comment": "comentario del profesional",
+  "has_turn_online_enabled": false
 }]
 ```
 
 > Los profesionales devueltos con `include_without_online=1` no tienen turnos online disponibles. Este flag es útil para mostrar el plantel completo de profesionales de la institución (por ejemplo, en un directorio o listado informativo), pero **no deben usarse para solicitar turnos** — el módulo de Turnos solo opera con profesionales que tienen turno online habilitado.
+>
+> **Cómo reconocerlos y qué ofrecer.** Vienen con `has_turn_online_enabled: false`. Para el paciente, el turno con ellos se pide por teléfono: el número es el `phone_number` de la sucursal (`GET /institution/subsidiaries`) y los días y horarios de atención están en `calendar_description`. No llames a la búsqueda de turnos libres ni a la reserva con esos profesionales. Un profesional que tiene al menos una agenda con turnos online viene con `has_turn_online_enabled: true`, aunque otras de sus agendas sean sólo informativas.
 
 ---
 
