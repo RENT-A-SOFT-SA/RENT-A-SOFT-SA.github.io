@@ -107,7 +107,7 @@ ejemplo) sin romper a quien todavía no los usa: no valides las respuestas contr
 | Endpoint | Para qué |
 |---|---|
 | `GET /institution/subsidiaries` | Sedes |
-| `GET /institution/professionals/subsidiary/{id}` | Profesionales de una sede, con `specialty_id` (filtro `?specialty_id=`) |
+| `GET /institution/professionals/subsidiary/{id}` | Profesionales de una sede, con `specialty_id` (filtro `?specialty_id=`). Con `?include_without_online=1` suma los que no tienen turno online |
 | `GET /institution/practices` | Prácticas, con las sedes y profesionales que las atienden |
 | `GET /institution/social-security-plans` | Planes que se aceptan en la clínica (los que se mandan en agenda y reserva) |
 | `GET /institution/social-security-plans/clinical` | Planes de la clínica con tipo (OS, ART, particular) y su plan aceptado si lo tiene |
@@ -129,6 +129,15 @@ muestra al paciente**. Al paciente mostrale `name`. Lo mismo vale para el `code`
 
 Cada profesional de `/institution/practices` trae `specialty_id` (la principal) y `specialty_ids` (todas: un
 profesional puede tener más de una especialidad en la misma sede).
+
+**Profesionales sin turno online.** Por defecto `/institution/professionals/subsidiary/{id}` devuelve sólo los
+profesionales con turno online. Con `?include_without_online=1` suma los que tienen la agenda publicada como «Solo
+información sin turnos online»: vienen con `has_turn_online_enabled: false`. El parámetro sólo acepta `1` o `0` (con
+`true` o `false` la API responde un error de validación). Con esos profesionales el turno se pide por teléfono: el
+número es el `phone_number` de la sede (`/institution/subsidiaries`) y los días y horarios están en
+`calendar_description`. No los uses en la búsqueda de turnos libres ni en la reserva. Un profesional que tiene al menos
+una agenda con turnos online viene con `has_turn_online_enabled: true`, aunque otras de sus agendas sean sólo
+informativas.
 
 **Equipos (E4a).** Un «profesional» puede ser un equipo de imágenes (mamógrafo, rayos, resonancia): viene con
 `kind = "equipment"`, el nombre del equipo en `first_name` y `last_name`/`enrolment_number` vacíos. Las personas traen
